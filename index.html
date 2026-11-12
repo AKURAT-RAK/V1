@@ -750,6 +750,415 @@ td.num{white-space:nowrap;}
   .brand-text .t2{display:none;}
 }
 
+
+/* ================= RESPONSIVE FIX: RIWAYAT REALISASI ================= */
+/* Tabel riwayat realisasi selalu mengikuti lebar panel, bukan memaksa halaman melebar. */
+#page-realisasi .panel,
+#page-realisasi .table-wrap {
+  width:100%;
+  min-width:0;
+  max-width:100%;
+}
+#page-realisasi .table-wrap {
+  overflow-x:visible;
+}
+#page-realisasi .table-wrap table.wide {
+  width:100%;
+  min-width:0;
+  table-layout:fixed;
+}
+#page-realisasi .table-wrap table.wide th,
+#page-realisasi .table-wrap table.wide td {
+  white-space:normal;
+  overflow-wrap:anywhere;
+  word-break:normal;
+  vertical-align:top;
+}
+#page-realisasi .table-wrap table.wide th:nth-child(1),
+#page-realisasi .table-wrap table.wide td:nth-child(1) { width:9%; }
+#page-realisasi .table-wrap table.wide th:nth-child(2),
+#page-realisasi .table-wrap table.wide td:nth-child(2) { width:11%; }
+#page-realisasi .table-wrap table.wide th:nth-child(3),
+#page-realisasi .table-wrap table.wide td:nth-child(3) { width:21%; }
+#page-realisasi .table-wrap table.wide th:nth-child(4),
+#page-realisasi .table-wrap table.wide td:nth-child(4) { width:13%; }
+#page-realisasi .table-wrap table.wide th:nth-child(5),
+#page-realisasi .table-wrap table.wide td:nth-child(5) { width:25%; }
+#page-realisasi .table-wrap table.wide th:nth-child(6),
+#page-realisasi .table-wrap table.wide td:nth-child(6) { width:13%; }
+#page-realisasi .table-wrap table.wide th:nth-child(7),
+#page-realisasi .table-wrap table.wide td:nth-child(7) { width:8%; }
+#page-realisasi .table-wrap table.wide td.num {
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+#page-realisasi #rl-history-body .btn {
+  white-space:normal;
+  min-width:0;
+  padding-inline:8px;
+}
+@media (max-width:760px) {
+  #page-realisasi .table-wrap { overflow:visible; }
+  #page-realisasi .table-wrap table.wide,
+  #page-realisasi .table-wrap table.wide tbody {
+    display:block;
+    width:100%;
+  }
+  #page-realisasi .table-wrap table.wide thead { display:none; }
+  #page-realisasi .table-wrap table.wide tbody tr {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    gap:0 12px;
+    width:100%;
+    padding:8px 12px;
+    border-bottom:1px solid var(--line-soft);
+    background:#fff;
+  }
+  #page-realisasi .table-wrap table.wide tbody td {
+    display:flex;
+    flex-direction:column;
+    min-width:0;
+    width:auto !important;
+    padding:8px 0;
+    border:0;
+    font-size:12.5px;
+    line-height:1.45;
+    overflow-wrap:anywhere;
+  }
+  #page-realisasi .table-wrap table.wide tbody td::before {
+    display:block;
+    margin-bottom:4px;
+    color:var(--muted);
+    font-size:10px;
+    line-height:1.3;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:.035em;
+  }
+  #page-realisasi .table-wrap table.wide tbody td:nth-child(1)::before { content:"Tanggal"; }
+  #page-realisasi .table-wrap table.wide tbody td:nth-child(2)::before { content:"Sub Unit"; }
+  #page-realisasi .table-wrap table.wide tbody td:nth-child(3)::before { content:"Belanja / Kode Rekening"; }
+  #page-realisasi .table-wrap table.wide tbody td:nth-child(4)::before { content:"No. Bukti"; }
+  #page-realisasi .table-wrap table.wide tbody td:nth-child(5) {
+    grid-column:1 / -1;
+  }
+  #page-realisasi .table-wrap table.wide tbody td:nth-child(5)::before { content:"Uraian"; }
+  #page-realisasi .table-wrap table.wide tbody td:nth-child(6)::before { content:"Jumlah"; }
+  #page-realisasi .table-wrap table.wide tbody td:nth-child(7) {
+    justify-content:flex-end;
+    align-items:flex-end;
+  }
+  #page-realisasi .table-wrap table.wide tbody td:nth-child(7)::before { content:"Aksi"; }
+  #page-realisasi .table-wrap table.wide tbody td:nth-child(7) .btn {
+    width:auto;
+    min-width:76px;
+  }
+}
+@media (max-width:380px) {
+  #page-realisasi .table-wrap table.wide tbody tr {
+    grid-template-columns:minmax(0,1fr);
+  }
+  #page-realisasi .table-wrap table.wide tbody td:nth-child(5) {
+    grid-column:auto;
+  }
+  #page-realisasi .table-wrap table.wide tbody td:nth-child(7) {
+    align-items:stretch;
+  }
+  #page-realisasi .table-wrap table.wide tbody td:nth-child(7) .btn {
+    width:100%;
+  }
+}
+
+
+/* ===== Penyempurnaan kolom Jumlah dan tombol Hapus ===== */
+#page-realisasi .table-wrap table.wide {
+  width:100%;
+  table-layout:fixed;
+}
+#page-realisasi .table-wrap table.wide th:nth-child(1),
+#page-realisasi .table-wrap table.wide td:nth-child(1) { width:8%; }
+#page-realisasi .table-wrap table.wide th:nth-child(2),
+#page-realisasi .table-wrap table.wide td:nth-child(2) { width:10%; }
+#page-realisasi .table-wrap table.wide th:nth-child(3),
+#page-realisasi .table-wrap table.wide td:nth-child(3) { width:18%; }
+#page-realisasi .table-wrap table.wide th:nth-child(4),
+#page-realisasi .table-wrap table.wide td:nth-child(4) { width:12%; }
+#page-realisasi .table-wrap table.wide th:nth-child(5),
+#page-realisasi .table-wrap table.wide td:nth-child(5) { width:22%; }
+#page-realisasi .table-wrap table.wide th:nth-child(6),
+#page-realisasi .table-wrap table.wide td:nth-child(6) {
+  width:20%;
+  min-width:180px;
+}
+#page-realisasi .table-wrap table.wide th:nth-child(7),
+#page-realisasi .table-wrap table.wide td:nth-child(7) {
+  width:10%;
+  min-width:88px;
+  text-align:center;
+}
+#page-realisasi .table-wrap table.wide th.num,
+#page-realisasi .table-wrap table.wide td.num {
+  text-align:right;
+  white-space:nowrap;
+  overflow-wrap:normal;
+  word-break:normal;
+  font-size:12px;
+  padding-left:6px;
+  padding-right:12px;
+}
+#page-realisasi #rl-history-body td:nth-child(7) {
+  text-align:center;
+  vertical-align:middle;
+}
+#page-realisasi #rl-history-body td:nth-child(7) .btn {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:76px;
+  min-width:76px;
+  min-height:36px;
+  white-space:nowrap;
+  word-break:keep-all;
+  overflow-wrap:normal;
+  padding:6px 10px;
+  line-height:1.2;
+}
+@media (max-width:760px) {
+  #page-realisasi .table-wrap table.wide {
+    table-layout:auto;
+  }
+  #page-realisasi .table-wrap table.wide tbody td:nth-child(6) {
+    white-space:nowrap;
+    overflow-wrap:normal;
+    text-align:left;
+    align-items:flex-start;
+    min-width:0;
+  }
+  #page-realisasi .table-wrap table.wide tbody td:nth-child(7) {
+    min-width:0;
+    align-items:flex-end;
+    justify-content:flex-end;
+  }
+  #page-realisasi #rl-history-body td:nth-child(7) .btn {
+    width:84px;
+    min-width:84px;
+    white-space:nowrap;
+  }
+}
+@media (max-width:380px) {
+  #page-realisasi .table-wrap table.wide tbody td:nth-child(6) {
+    white-space:normal;
+  }
+  #page-realisasi .table-wrap table.wide tbody td:nth-child(7) {
+    align-items:stretch;
+  }
+  #page-realisasi #rl-history-body td:nth-child(7) .btn {
+    width:100%;
+    min-width:0;
+  }
+}
+
+
+/* ===== Final rapikan Tanggal, Jumlah, dan Aksi Riwayat Realisasi ===== */
+#page-realisasi .table-wrap table.wide th:nth-child(1),
+#page-realisasi .table-wrap table.wide td:nth-child(1) {
+  min-width:118px;
+  white-space:nowrap;
+  word-break:keep-all;
+  overflow-wrap:normal;
+}
+#page-realisasi .table-wrap table.wide td:nth-child(1) {
+  font-variant-numeric:tabular-nums;
+}
+#page-realisasi .table-wrap table.wide th:nth-child(6),
+#page-realisasi .table-wrap table.wide td:nth-child(6) {
+  min-width:190px;
+  white-space:nowrap;
+  word-break:normal;
+  overflow-wrap:normal;
+}
+#page-realisasi .table-wrap table.wide td:nth-child(7) {
+  min-width:96px;
+  text-align:center;
+  vertical-align:middle;
+}
+#page-realisasi #rl-history-body td:nth-child(7) .btn {
+  width:80px;
+  min-width:80px;
+  white-space:nowrap;
+  word-break:keep-all;
+  overflow-wrap:normal;
+}
+@media (max-width:760px) {
+  #page-realisasi .table-wrap table.wide tbody td:nth-child(1) {
+    white-space:nowrap;
+    word-break:keep-all;
+    overflow-wrap:normal;
+    min-width:0;
+  }
+  #page-realisasi .table-wrap table.wide tbody td:nth-child(1)::after {
+    content:"";
+    display:block;
+    height:0;
+  }
+  #page-realisasi .table-wrap table.wide tbody td:nth-child(6) {
+    white-space:nowrap;
+    word-break:normal;
+    overflow-wrap:normal;
+  }
+}
+@media (max-width:380px) {
+  #page-realisasi .table-wrap table.wide tbody td:nth-child(1) {
+    white-space:nowrap;
+    font-size:12px;
+  }
+}
+
+
+/* ===== Finishing layout Riwayat Realisasi: jarak kolom dan tombol ===== */
+#page-realisasi .table-wrap table.wide {
+  width:100%;
+  table-layout:fixed;
+  font-size:12.5px;
+}
+#page-realisasi .table-wrap table.wide th,
+#page-realisasi .table-wrap table.wide td {
+  padding:10px 11px;
+  line-height:1.45;
+  vertical-align:top;
+}
+#page-realisasi .table-wrap table.wide th:nth-child(1),
+#page-realisasi .table-wrap table.wide td:nth-child(1) { width:10%; min-width:0; }
+#page-realisasi .table-wrap table.wide th:nth-child(2),
+#page-realisasi .table-wrap table.wide td:nth-child(2) { width:10%; min-width:0; }
+#page-realisasi .table-wrap table.wide th:nth-child(3),
+#page-realisasi .table-wrap table.wide td:nth-child(3) { width:18%; min-width:0; }
+#page-realisasi .table-wrap table.wide th:nth-child(4),
+#page-realisasi .table-wrap table.wide td:nth-child(4) { width:12%; min-width:0; }
+#page-realisasi .table-wrap table.wide th:nth-child(5),
+#page-realisasi .table-wrap table.wide td:nth-child(5) { width:22%; min-width:0; }
+#page-realisasi .table-wrap table.wide th:nth-child(6),
+#page-realisasi .table-wrap table.wide td:nth-child(6) {
+  width:18%;
+  min-width:0;
+  white-space:nowrap;
+  overflow-wrap:normal;
+  word-break:normal;
+  font-size:11.5px;
+}
+#page-realisasi .table-wrap table.wide th:nth-child(7),
+#page-realisasi .table-wrap table.wide td:nth-child(7) {
+  width:10%;
+  min-width:0;
+  text-align:center;
+  vertical-align:middle;
+  padding-left:7px;
+  padding-right:7px;
+}
+#page-realisasi .table-wrap table.wide td:nth-child(1) {
+  white-space:nowrap;
+  word-break:keep-all;
+  overflow-wrap:normal;
+  font-variant-numeric:tabular-nums;
+}
+#page-realisasi #rl-history-body td:nth-child(7) .btn {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:68px;
+  min-width:68px;
+  min-height:32px;
+  padding:5px 8px;
+  font-size:11.5px;
+  line-height:1.2;
+  white-space:nowrap;
+  word-break:keep-all;
+  overflow-wrap:normal;
+  border-radius:3px;
+}
+@media (max-width:760px) {
+  #page-realisasi .table-wrap table.wide tbody tr {
+    column-gap:14px;
+    row-gap:2px;
+    padding:10px 14px;
+  }
+  #page-realisasi .table-wrap table.wide tbody td {
+    font-size:12px;
+    padding:7px 0;
+    line-height:1.4;
+  }
+  #page-realisasi .table-wrap table.wide tbody td:nth-child(1),
+  #page-realisasi .table-wrap table.wide tbody td:nth-child(2) {
+    white-space:nowrap;
+    min-width:0;
+  }
+  #page-realisasi .table-wrap table.wide tbody td:nth-child(6) {
+    font-size:11.5px;
+    white-space:nowrap;
+  }
+  #page-realisasi .table-wrap table.wide tbody td:nth-child(7) {
+    justify-content:center;
+    align-items:flex-end;
+    padding-right:0;
+  }
+  #page-realisasi #rl-history-body td:nth-child(7) .btn {
+    width:72px;
+    min-width:72px;
+    min-height:32px;
+    font-size:11.5px;
+  }
+}
+@media (max-width:380px) {
+  #page-realisasi .table-wrap table.wide tbody tr {
+    row-gap:0;
+    padding:9px 12px;
+  }
+  #page-realisasi .table-wrap table.wide tbody td:nth-child(1) {
+    white-space:nowrap;
+    font-size:11.5px;
+  }
+}
+
+
+/* ===== Penyelarasan form dan heading tabel ===== */
+/* Samakan tampilan tanggal dengan field lainnya */
+input[type="date"] {
+  display:block;
+  width:100%;
+  min-width:0;
+  min-height:38px;
+  height:38px;
+  box-sizing:border-box;
+  padding:8px 10px;
+  border:1px solid var(--line);
+  border-radius:2px;
+  background:#fff;
+  color:var(--ink);
+  color-scheme:light;
+  font-family:var(--sans);
+  font-size:13px;
+  line-height:1.4;
+}
+input[type="date"]:focus {
+  outline:2px solid var(--accent);
+  outline-offset:-1px;
+  border-color:var(--accent);
+}
+/* Seluruh judul kolom tabel rata tengah secara konsisten */
+table thead th,
+table th,
+.table-wrap table th {
+  text-align:center !important;
+  vertical-align:middle;
+}
+@media (max-width:640px) {
+  input[type="date"] {
+    min-height:40px;
+    height:40px;
+    font-size:16px;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -978,7 +1387,7 @@ td.num{white-space:nowrap;}
       <div class="page-head">
         <div class="crumb">AKURAT-RAK / Verifikasi</div>
         <h1>Verifikasi Rencana Kebutuhan</h1>
-        <p>Verifikasi pengajuan rencana kebutuhan dari PPTK sebagai bahan penyusunan/pemutakhiran RAK. Fitur ini tersedia untuk Subbag Keuangan dan Admin.</p>
+        <p>Verifikasi pengajuan rencana kebutuhan dari PPTK sebagai bahan penyusunan/pemutakhiran RAK.</p>
       </div>
 
       <div class="filterbar" style="margin-bottom:16px;">
@@ -1028,8 +1437,8 @@ td.num{white-space:nowrap;}
     <section class="page" id="page-realisasi">
       <div class="page-head">
         <div class="crumb">AKURAT-RAK / Input Realisasi</div>
-        <h1>Input Realisasi (Subbag Keuangan)</h1>
-        <p>Catat realisasi berdasarkan SP2D / bukti pencairan, per transaksi — sesuai struktur Kartu Kendali Kegiatan. Dashboard menghitung ulang Realisasi &amp; Deviasi secara otomatis dari data ini.</p>
+        <h1>Input Realisasi</h1>
+        <p>Catat realisasi per transaksi sesuai SP2D / bukti pencairan.</p>
       </div>
 
       <div class="panel" style="margin-bottom:24px;">
@@ -1512,8 +1921,9 @@ async function fetchSubmissions(profile=null){
       id,
       unit_kerja_id,
       pptk_id,
+      diajukan_oleh,
       unit_kerja:unit_kerja_id ( id, kode, nama ),
-      pptk:pptk_id ( id, nama, email ),
+      pptk:pptk_id ( id, nama, email, username ),
       sub_kegiatan_code,
       sub_kegiatan,
       kode_rekening,
@@ -1603,7 +2013,7 @@ async function fetchSubmissions(profile=null){
       catatan:v?.catatan || '',
       diverifikasiOleh:v?.diverifikasi_oleh || '',
       diverifikasiAt:v?.diverifikasi_at || '',
-      createdBy:r.pptk?.nama || '—'
+      createdBy:r.diajukan_oleh || r.pptk?.username || '—'
     };
   });
 }
@@ -1715,6 +2125,7 @@ async function apiCreateSubmission(payload){
     .insert({
       unit_kerja_id:unitId,
       pptk_id:profile.id,
+      diajukan_oleh:String(profile.username || '').trim(),
       sub_kegiatan_code:payload.subKegiatanCode,
       sub_kegiatan:payload.subKegiatan,
       kode_rekening:payload.belanjaKode,
@@ -2820,13 +3231,11 @@ function applyRoleVisibility(){
   const inputDesc = document.querySelector('#page-input .page-head p');
   if (inputDesc) inputDesc.textContent = role === 'pptk'
     ? 'Pilih Sub Unit, Sub Kegiatan, dan Belanja/Kode Rekening dari master. PPTK dapat menginput rencana untuk unit kerjanya.'
-    : 'Pilih Sub Unit, Sub Kegiatan, dan Belanja/Kode Rekening dari master. Subbag Keuangan dan Admin dapat menginput rencana untuk seluruh unit.';
+    : 'Pilih Sub Unit, Sub Kegiatan, dan Belanja/Kode Rekening dari master.';
   const realTitle = document.querySelector('#page-realisasi h1');
-  if (realTitle) realTitle.textContent = role === 'pptk' ? 'Input Realisasi (PPTK)' : 'Input Realisasi (Subbag Keuangan)';
+  if (realTitle) realTitle.textContent = 'Input Realisasi';
   const realDesc = document.querySelector('#page-realisasi .page-head p');
-  if (realDesc) realDesc.textContent = role === 'pptk'
-    ? 'Catat realisasi per transaksi sesuai bukti pencairan. PPTK dapat menginput realisasi untuk unit kerjanya.'
-    : 'Catat realisasi per transaksi sesuai SP2D / bukti pencairan. Subbag Keuangan dan Admin dapat menginput realisasi untuk seluruh unit.';
+  if (realDesc) realDesc.textContent = 'Catat realisasi per transaksi sesuai SP2D / bukti pencairan.';
 }
 
 function renderUserBadge(){
