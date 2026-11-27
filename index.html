@@ -2460,8 +2460,9 @@ function renderCards(monthly, items){
   const totalRak = monthly.reduce((a,m)=>a+m.rak,0);
   const totalReal = monthly.reduce((a,m)=>a+m.real,0);
   const totalDev = totalRak - totalReal;
-  const overallPct = totalRak > 0 ? (totalReal/totalRak*100) : 0;
   const pagu = totalPagu(items);
+  // Persentase realisasi dihitung terhadap Total Pagu (anggaran), bukan Total RAK.
+  const overallPct = pagu > 0 ? (totalReal/pagu*100) : 0;
   const overPagu = pagu > 0 && totalRak > pagu;
 
   const cards = document.getElementById('dash-cards');
@@ -2471,7 +2472,7 @@ function renderCards(monthly, items){
     { cls: overPagu ? 'accent' : '', label:'Total RAK', value: rp(totalRak), sub: overPagu ? 'Melebihi Pagu sebesar ' + rp(totalRak - pagu) : 'Sesuai/di dalam Pagu' },
     { cls:'good', label:'Total Realisasi', value: rp(totalReal), sub: 'Berdasarkan SP2D / Kartu Kendali Kegiatan' },
     { cls:'', label:'Deviasi (RAK − Realisasi)', value: rp(totalDev), sub: 'Rencana yang belum terserap · ' + pct(totalRak > 0 ? (totalDev / totalRak * 100) : 0) + ' dari Total RAK' },
-    { cls:'', label:'% Realisasi', value: pct(overallPct), sub: 'terhadap Total RAK' },
+    { cls:'', label:'% Realisasi', value: pct(overallPct), sub: 'terhadap Total Pagu (Anggaran)' },
   ];
   items5.forEach(c=>{
     cards.appendChild(el('div', {class:'stat-card ' + c.cls}, [
@@ -2527,7 +2528,7 @@ function renderChart(monthly){
   }).observe(holder);
 })();
 
-function cumulativeMonthly(monthly){
+function cumulativeMonthly(monthly, pagu){
   let cumRak = 0, cumReal = 0;
   return monthly.map(m => {
     cumRak += m.rak;
@@ -2536,7 +2537,8 @@ function cumulativeMonthly(monthly){
       rak: cumRak,
       real: cumReal,
       dev: cumRak - cumReal,
-      pct: cumRak > 0 ? (cumReal/cumRak*100) : (cumReal>0?null:0),
+      // Persentase realisasi kumulatif dibandingkan dengan total pagu anggaran.
+      pct: pagu > 0 ? (cumReal/pagu*100) : 0,
     };
   });
 }
@@ -2544,7 +2546,9 @@ function cumulativeMonthly(monthly){
 function renderDashTable(monthly){
   const body = document.getElementById('dash-table-body');
   body.innerHTML = '';
-  const cumulative = cumulativeMonthly(monthly);
+  const items = getFilteredItems(state.filters);
+  const pagu = totalPagu(items);
+  const cumulative = cumulativeMonthly(monthly, pagu);
   cumulative.forEach((m,i)=>{
     const tr = el('tr', {}, [
       textNode('td','',MONTH_LABELS[i]),
